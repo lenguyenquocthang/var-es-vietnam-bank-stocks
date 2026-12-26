@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rủi ro đuôi của cổ phiếu ngân hàng Việt Nam · VaR và ES</title><meta name="description" content="Value at Risk and Expected Shortfall for four Vietnamese bank stocks, 2020-2023, with bootstrap intervals and out-of-sample backtests.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Noto+Serif:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#f4f6f9;--panel:#ffffff;--ink:#14212b;--mut:#5a6670;--line:#d5dbe3;--grid:rgba(20,33,43,.09);
+ --c1:#2f6fb0;--c1s:#245a92;--c2:#d08a12;--c2s:#a86c06;--c3:#d4493f;--c3s:#b3352c;--c4:#4f5fd1;--ok:#16935f;--bad:#cf3b3b;--onacc:#ffffff;
+ --serif:"Noto Serif",Georgia,"Times New Roman",serif;--sans:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1319;--panel:#161d26;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#74b3f0;--c1s:#93c5f5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0e1319}}
+:root[data-theme=dark]{--bg:#0e1319;--panel:#161d26;--ink:#e8eef0;--mut:#9aa9b0;--line:#2a363b;--grid:rgba(232,238,240,.08);
+ --c1:#74b3f0;--c1s:#93c5f5;--c2:#f0b54a;--c2s:#f5c46b;--c3:#ff7a6b;--c3s:#ff9487;--c4:#8f9bff;--ok:#43d08f;--bad:#ff6b6b;--onacc:#0e1319}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+html[lang=vi] .en,html[lang=en] .vi{display:none!important}html[lang=vi] .vi,html[lang=en] .en{display:inline}html[lang=vi] .vi.b,html[lang=en] .en.b{display:block}
+a{color:var(--c1s)}
+svg.ch{width:100%;height:auto;display:block;overflow:visible}svg.ch text{font-family:var(--sans);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}svg.ch text[fill="var(--onacc)"]{stroke:none}
+#tip{position:fixed;z-index:90;pointer-events:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font:12.5px/1.45 var(--sans);opacity:0;transition:opacity .15s;box-shadow:0 10px 28px -12px rgba(0,0,0,.45);max-width:260px}#tip.on{opacity:1}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px clamp(14px,3vw,32px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .brand{font:700 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.top nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--mut);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:999px;white-space:nowrap}.top nav a:hover,.top nav a.on{color:var(--ink);background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.btn{font:600 12.5px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;min-width:38px}.btn:hover{border-color:var(--c1)}
+.btn .on{font-weight:800}.btn .off{opacity:.45}
+.katex{font-size:1.04em}.katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.kpi b span,.grid b span{font:inherit!important;margin:0!important;color:inherit!important;display:inline}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;padding:clamp(36px,7vh,80px) 0 30px}
+.eyebrow{font:700 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c1s)}
+h1{font:700 clamp(30px,3.6vw,48px)/1.12 var(--serif);margin:12px 0 14px}
+.lede{font-size:clamp(16px,1.4vw,19px);color:var(--mut);margin:0 0 20px}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi div{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px}.kpi b{display:block;font:700 26px/1.1 var(--serif);color:var(--c1s)}.kpi span{font-size:13px;color:var(--mut);display:block;margin-top:6px;line-height:1.4}
+.figc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px 10px;box-shadow:0 30px 60px -44px rgba(0,0,0,.4)}.figc p{font-size:12.5px;color:var(--mut);margin:6px 2px 2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.cards a{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;transition:transform .25s,border-color .25s}.cards a:hover{transform:translateY(-3px);border-color:var(--c1)}
+.cards small{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c2s)}.cards h3{font:700 21px/1.25 var(--serif);margin:8px 0 8px}.cards p{margin:0;font-size:14.5px;color:var(--mut)}
+h2{font:700 clamp(22px,2.4vw,30px)/1.2 var(--serif);margin:40px 0 14px}
+.find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.find div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px 14px 14px 6px;padding:14px 18px;font-size:15px}.find b{display:block;font:700 22px var(--serif);color:var(--c)}
+footer{margin:46px 0 40px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.cards,.find{grid-template-columns:1fr}}
+
+.figc svg{display:block;width:100%;height:auto}.top nav.cat{justify-content:flex-end}.top nav.cat a{color:var(--c1s);font-weight:600}@media(max-width:560px){.top{gap:8px}.top .brand{display:none}.top nav.cat{justify-content:flex-start}}</style></head><body>
+<header class="top"><span class="brand">VaR · ES · VN banks</span><nav class="cat"><a href="../quant-portfolio/index.html"><span class="vi">Danh mục đề tài</span><span class="en">Project catalogue</span></a></nav><button class="btn" id="lg"><span data-l="vi">VI</span> / <span data-l="en">EN</span></button><button class="btn" id="th" aria-label="theme">☾</button></header>
+<div class="wrap"><section class="hero"><div><div class="eyebrow"><span class="vi">Nghiên cứu định lượng · Quản trị rủi ro</span><span class="en">Quantitative research · Risk management</span></div>
+<h1><span class="vi">Rủi ro đuôi của cổ phiếu ngân hàng Việt Nam, 2020–2023</span><span class="en">Tail risk of Vietnamese bank stocks, 2020–2023</span></h1>
+<p class="lede"><span class="vi">Value at Risk và Expected Shortfall cho ACB, HDB, BID, TCB và danh mục tỷ trọng đều, với bốn phương pháp ước lượng và kiểm định trên 102 tuần ngoài mẫu.</span><span class="en">Value at Risk and Expected Shortfall for ACB, HDB, BID, TCB and an equal-weight portfolio, with four estimation methods and tests on 102 out-of-sample weeks.</span></p>
+<div class="kpi"><div><b>206</b><span class="vi">lợi suất tuần, 4 cổ phiếu</span><span class="en">weekly returns, 4 stocks</span></div><div><b><span class="vi">9,3–13,8%</span><span class="en">9.3–13.8%</span></b><span class="vi">VaR 99% một tuần của danh mục, tùy phương pháp</span><span class="en">one-week 99% portfolio VaR, by method</span></div><div><b>2 / 30</b><span class="vi">kiểm định Kupiec bị bác bỏ</span><span class="en">Kupiec tests rejected</span></div><div><b>26 / 30</b><span class="vi">trường hợp mức lỗ khi vi phạm cao hơn ES dự báo</span><span class="en">cases where losses on violations exceed the ES forecast</span></div></div></div>
+<div class="figc"><svg id="G" viewBox="0 0 520 360" role="img" aria-label="VaR and ES by method"></svg><p><span class="vi">VaR (đậm) và ES (nhạt) một tuần của danh mục, % giá trị.</span><span class="en">One-week portfolio VaR (dark) and ES (light), % of value.</span></p></div></section>
+<div class="cards"><a href="presentation/"><small><span class="vi">Trình bày</span><span class="en">Presentation</span></small><h3><span class="vi">Bản trình bày cuộn</span><span class="en">Scroll presentation</span></h3><p><span class="vi">27 phần từ khái niệm rủi ro đến kết luận, biểu đồ tương tác, song ngữ VI/EN, sáng/tối.</span><span class="en">27 steps from risk concepts to conclusion, interactive charts, VI/EN, light/dark.</span></p></a><a href="report/"><small><span class="vi">Báo cáo</span><span class="en">Report</span></small><h3><span class="vi">Báo cáo nghiên cứu</span><span class="en">Research report</span></h3><p><span class="vi">Dữ liệu, phương pháp, VaR và ES, khoảng tin cậy, kiểm định ngoài mẫu và hạn chế.</span><span class="en">Data, method, VaR and ES, intervals, out-of-sample tests and limitations.</span></p></a><a href="https://github.com/lenguyenquocthang/var-es-vietnam-bank-stocks"><small><span class="vi">Mã nguồn</span><span class="en">Code</span></small><h3><span class="vi">Mã Python</span><span class="en">Python code</span></h3><p><span class="vi">Kết quả và mã tái lập mọi bảng.</span><span class="en">Results and code that reproduces every table.</span></p></a></div>
+<h2><span class="vi">Kết quả chính</span><span class="en">Key findings</span></h2><div class="find">
+<div style="--c:var(--c3)"><b><span class="vi">Đuôi dày</span><span class="en">Fat tails</span></b><span class="vi">Số tuần giảm quá 3σ gấp 7–11 lần kỳ vọng của phân phối chuẩn.</span><span class="en">Weeks below −3σ are 7–11 times the count expected under the normal.</span></div>
+<div style="--c:var(--c1)"><b><span class="vi">Mức 95%</span><span class="en">95% level</span></b><span class="vi">Phương pháp chuẩn, Student-t và lịch sử cho VaR gần nhau (5,7–6,5%); cả ba mô hình được kiểm định đều đạt.</span><span class="en">The normal, Student-t and historical methods give similar VaR (5.7–6.5%); all three tested models pass.</span></div>
+<div style="--c:var(--c2)"><b><span class="vi">Mức 99%</span><span class="en">99% level</span></b><span class="vi">Kết quả phụ thuộc phương pháp; khoảng tin cậy của VaR lịch sử là 7,5–20,1%.</span><span class="en">Results depend on the method; the interval of historical VaR is 7.5–20.1%.</span></div>
+<div style="--c:var(--c4)"><b><span class="vi">Biến động</span><span class="en">Volatility</span></b><span class="vi">Chưa thấy cụm biến động ở tần suất tuần; phân phối Student-t quan trọng hơn GARCH.</span><span class="en">No volatility clustering at weekly frequency; the Student-t matters more than GARCH.</span></div></div>
+<footer>Lê Nguyễn Quốc Thắng · <span class="vi">Nghiên cứu nhóm · Trường Đại học Tài chính – Marketing</span><span class="en">Group study · University of Finance – Marketing</span> · <span class="vi">Phân tích học thuật, không phải khuyến nghị đầu tư.</span><span class="en">Academic analysis, not investment advice.</span></footer></div>
+<script>const D=[["0.95", 6.49, 8.2, 5.8, 8.58, 4.93, 7.95, 5.71, 10.09], ["0.99", 9.27, 10.66, 10.07, 13.56, 11.97, 13.24, 13.81, 16.39]];let L='vi';try{L=localStorage.getItem('vares-lang')||((navigator.language||'vi').startsWith('vi')?'vi':'en')}catch(e){}
+const r=document.documentElement,g=document.getElementById('G'),f=v=>{const t=v.toFixed(1);return L==='vi'?t.replace('.',','):t};
+function draw(){let s='';const N=[L==='vi'?'Chuẩn':'Normal','Student-t','FHS','HS'];D.forEach((q,k)=>{const y0=34+k*168;s+=`<text x="10" y="${y0-12}" font-size="14" font-weight="700" fill="var(--ink)">${k?'99%':'95%'}</text>`;
+N.forEach((n,i)=>{const v=q[1+2*i],e=q[2+2*i],y=y0+i*34,X=a=>a/17.2*370;s+=`<text x="80" y="${y+18}" text-anchor="end" font-size="12.5" fill="var(--mut)">${n}</text><rect x="90" y="${y+3}" width="${X(e)}" height="22" rx="4" fill="var(--c1)" opacity=".28"/><rect x="90" y="${y+3}" width="${X(v)}" height="22" rx="4" fill="var(--c1)"/><text x="${90+X(v)-6}" y="${y+18.5}" text-anchor="end" font-size="12" font-weight="700" fill="var(--onacc)">${f(v)}</text><text x="${90+X(e)+6}" y="${y+18.5}" font-size="12" font-weight="700" fill="var(--ink)">${f(e)}</text>`})});g.innerHTML=s}
+function set(){r.lang=L;document.querySelectorAll('#lg span').forEach(s=>s.className=s.dataset.l===L?'on':'off');draw()}
+document.getElementById('lg').onclick=()=>{L=L==='vi'?'en':'vi';try{localStorage.setItem('vares-lang',L)}catch(e){}set()};
+try{const t=localStorage.getItem('vares-theme');if(t)r.dataset.theme=t}catch(e){}
+document.getElementById('th').onclick=()=>{const k=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=k?'light':'dark';try{localStorage.setItem('vares-theme',r.dataset.theme)}catch(e){}};set()</script></body></html>
