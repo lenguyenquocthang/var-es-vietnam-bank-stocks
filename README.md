@@ -2,7 +2,7 @@
 
 One-week Value at Risk (VaR) and Expected Shortfall (ES) for **ACB, HDB, BID, TCB and an equal-weight portfolio (206 weekly returns, 2020–2023)**: four estimation methods, bootstrap intervals and out-of-sample tests. Group study; part of my [quant portfolio](https://github.com/lenguyenquocthang/quant-portfolio).
 
-**Pages:** [Landing](https://lenguyenquocthang.github.io/var-es-vietnam-bank-stocks/) · [Scroll presentation](https://lenguyenquocthang.github.io/var-es-vietnam-bank-stocks/presentation/) · [Research report](https://lenguyenquocthang.github.io/var-es-vietnam-bank-stocks/report/)
+**Pages:** [Landing](https://lenguyenquocthang.github.io/var-es-vietnam-bank-stocks/) · [Presentation](https://lenguyenquocthang.github.io/var-es-vietnam-bank-stocks/presentation/) · [Research report](https://lenguyenquocthang.github.io/var-es-vietnam-bank-stocks/report/)
 
 ## Method
 
@@ -32,7 +32,7 @@ The 1% tail holds 3 observations; the Kupiec test at 99% detects a true violatio
 
 | Path | Content |
 |---|---|
-| `presentation/` | Scroll presentation (VI/EN, light/dark) |
+| `presentation/` | Presentation (Vietnamese/English) |
 | `report/` | Research report (VI/EN) |
 | `data/` | How to obtain the data (files not included) |
 | `code/` | Python code, results (JSON) and figure |
