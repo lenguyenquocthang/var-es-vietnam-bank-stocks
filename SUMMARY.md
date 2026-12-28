@@ -10,6 +10,6 @@
 
 **Finding 3.** At 99% portfolio VaR ranges from 9.3% to 13.8% by method. Historical ES is 54% above the normal ES, but the 95% interval of the ratio is [0.98, 1.76].
 
-**Finding 4.** Losses on violations exceed the ES forecast in 26 of 30 cases, so severity tends to be understated.
+**Finding 4.** In 26 of 30 cases the average loss in weeks beyond VaR exceeds the ES forecast, so severity tends to be understated.
 
 **Implication.** Use 95% VaR for routine monitoring; at 99%, report ES as a range across methods and add stress scenarios.

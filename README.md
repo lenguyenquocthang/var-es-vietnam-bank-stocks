@@ -19,9 +19,9 @@ Normal, Student-t, historical simulation (HS) and filtered historical simulation
 | Portfolio VaR 95% | 6.49% (normal), 5.80% (Student-t), 4.93% (FHS), 5.71% (HS) |
 | Portfolio VaR 99% | 9.27% (normal), 10.07% (Student-t), 11.97% (FHS), 13.81% (HS; 95% interval 7.5–20.1%) |
 | Portfolio ES 99% | 10.66% (normal), 13.56% (Student-t), 13.24% (FHS), 16.39% (HS) |
-| Coverage tests | 2 of 30 cases rejected (HS at 99% for ACB and HDB, p = 0.024) |
+| Coverage tests | 2 of 30 cases rejected (5 series × 3 models × 2 confidence levels): HS at 99% for ACB and HDB, p = 0.024 |
 | Forecast comparison | One of 20 differences from the normal survives Bonferroni: HS for the portfolio at 95% (p = 0.002) |
-| Severity | Losses on violations exceed the ES forecast in 26 of 30 cases |
+| Severity | In 26 of 30 cases the average loss in weeks beyond VaR exceeds the ES forecast |
 | Diversification | Portfolio σ 4.08% against an average of 4.78%; ratio 1.17 |
 
 ## Limitations
@@ -35,13 +35,13 @@ The 1% tail holds 3 observations; the Kupiec test at 99% detects a true violatio
 | `presentation/` | Scroll presentation (VI/EN, light/dark) |
 | `report/` | Research report (VI/EN) |
 | `data/` | How to obtain the data (files not included) |
-| `reestimation/` | Python code, results (JSON) and figure |
+| `code/` | Python code, results (JSON) and figure |
 | `SUMMARY.md` | One-page summary |
 
 Save the data file in `data/` first (see `data/README.md`), then:
 
 ```bash
-cd reestimation && pip install -r requirements.txt
+cd code && pip install -r requirements.txt
 python run.py
 python make_figures.py
 ```
